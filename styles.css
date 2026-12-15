@@ -62,3 +62,57 @@ dialog pre { overflow-x:auto; border-radius:10px; padding:18px; color:#e8e6ff; b
   .hero { padding-inline:16px; } .hero h1 { font-size:48px; } .hero-art { min-height:280px; } .code-window { width:310px; } .float-card { display:none; }
   .progress-section { margin-inline:16px; } .section { padding-inline:16px; } .lesson-card { grid-template-columns:58px 1fr; } .lesson-icon { width:58px; height:58px; } .lesson-button { grid-column:2; justify-self:start; padding:6px 0; }
 }
+
+[hidden] { display:none !important; }
+.account-area { display:flex; align-items:center; gap:16px; color:var(--muted); font-size:14px; font-weight:700; }
+.text-button { border:0; padding:8px 0; color:var(--purple); background:transparent; font:inherit; font-weight:800; cursor:pointer; }
+.auth-panel { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:72px; max-width:900px; margin:0 auto 34px; padding:42px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 20px 60px rgba(43,38,82,.07); }
+.auth-intro h2 { margin:12px 0; font: bold 38px/1.1 Georgia,serif; }
+.auth-intro p,.section-heading p { color:var(--muted); line-height:1.7; }
+.auth-box { max-width:380px; width:100%; }
+.auth-tabs { display:flex; gap:8px; padding:4px; margin-bottom:18px; border-radius:10px; background:#f3f1fa; }
+.auth-tab { flex:1; border:0; border-radius:8px; padding:10px; color:var(--muted); background:transparent; font:inherit; font-weight:800; cursor:pointer; }
+.auth-tab.active { color:var(--purple); background:#fff; box-shadow:0 2px 8px rgba(30,27,75,.08); }
+.auth-box form { display:grid; gap:14px; }
+.auth-box label { display:grid; gap:7px; color:var(--ink); font-size:13px; font-weight:800; }
+.auth-box input { width:100%; min-height:44px; border:1px solid #dfdce9; border-radius:8px; padding:0 12px; color:var(--ink); font:inherit; outline-color:var(--purple); }
+.full-width { width:100%; margin-top:4px; }
+.form-status { min-height:22px; margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
+.form-status.error { color:#b42318; } .form-status.success { color:#16804a; }
+.demo-notice { max-width:1132px; margin:0 auto 16px; border-radius:10px; padding:12px 16px; color:#5538bd; background:#f3f0ff; font-size:13px; line-height:1.6; }
+.demo-account { color:#5538bd; }
+.progress-section { max-width:1132px; margin:0 auto 20px; }
+.progress-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:10px; font-size:13px; }
+.progress-heading > div { display:flex; justify-content:space-between; flex:1; }
+.latest-quiz { color:var(--muted); }
+.section-heading p { margin:10px 0 0; }
+.lesson-card { grid-template-columns:64px 1fr; min-height:190px; }
+.lesson-card .lesson-button { grid-column:2; justify-self:start; }
+.lesson-icon { width:60px; height:60px; }
+.lesson-card.completed { background:#fbfaff; border-color:#cfc2ff; }
+.lesson-card.completed .lesson-button { color:#21845b; }
+.lesson-card .lesson-number { display:block; }
+.lesson-card .lesson-content { align-self:center; }
+.lesson-card h3 { line-height:1.25; }
+.lesson-duration { display:inline-block; margin-left:8px; color:var(--muted); font-size:12px; }
+.quiz-card fieldset { display:grid; gap:8px; }
+.quiz-card legend { margin-bottom:12px; line-height:1.5; }
+.quiz-card label { width:fit-content; padding:7px 10px; border-radius:8px; }
+.quiz-card label:hover { background:#f7f5ff; }
+.quiz-card input { width:16px; height:16px; }
+.quiz-result { margin-bottom:0; }
+.quiz-result.success { color:#16804a; } .quiz-result.error { color:#b42318; }
+@media (max-width:800px) {
+  .auth-panel { grid-template-columns:1fr; gap:28px; margin-inline:24px; padding:30px; }
+  .auth-intro { text-align:center; }
+  .auth-box { margin:auto; }
+  .account-area { gap:9px; font-size:12px; }
+}
+@media (max-width:520px) {
+  .auth-panel { margin-inline:16px; padding:24px 18px; }
+  .auth-intro h2 { font-size:32px; }
+  .progress-heading { align-items:flex-start; flex-direction:column; }
+  .progress-heading > div { width:100%; }
+  .lesson-card { grid-template-columns:52px 1fr; gap:12px; padding:18px; }
+  .lesson-icon { width:50px; height:50px; }
+}

@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6d4aff" />
+    <meta name="description" content="Belajar HTML dari dasar dengan materi, kuis, dan progres belajar pribadi." />
     <title>Belajar HTML — Kelas Web Dasar</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -12,11 +14,15 @@
         <span class="brand-mark">&lt;/&gt;</span>
         <span>Kelas Web Dasar</span>
       </a>
-      <nav aria-label="Navigasi utama">
+      <nav class="member-nav" aria-label="Navigasi utama" hidden>
         <a class="nav-link active" href="#beranda">Beranda</a>
         <a class="nav-link" href="#materi">Materi</a>
         <a class="nav-link" href="#kuis">Kuis</a>
       </nav>
+      <div id="accountArea" class="account-area" hidden>
+        <span id="welcomeText"></span>
+        <button id="logoutButton" class="text-button" type="button">Keluar</button>
+      </div>
     </header>
 
     <main>
@@ -24,8 +30,8 @@
         <div class="hero-copy">
           <span class="eyebrow">Kursus Pemula</span>
           <h1>Belajar HTML dari Nol</h1>
-          <p>Pahami struktur halaman web dengan penjelasan ringkas, contoh langsung, dan kuis interaktif.</p>
-          <a class="button" href="#materi">Mulai Belajar <span aria-hidden="true">→</span></a>
+          <p>Pahami struktur halaman web dengan materi bertahap, contoh kode, kuis, dan progres belajar yang tersimpan.</p>
+          <a class="button" href="#authPanel">Mulai Belajar <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-art" aria-label="Ilustrasi kode HTML">
           <div class="code-window">
@@ -41,64 +47,74 @@
         </div>
       </section>
 
-      <section class="progress-section" aria-label="Progres belajar">
-        <div><span>Progres belajar</span><strong id="progressText">0 dari 4 selesai</strong></div>
-        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
-      </section>
-
-      <section id="materi" class="section">
-        <div class="section-heading">
-          <span class="eyebrow">Materi Pembelajaran</span>
-          <h2>Pilih topik untuk dipelajari</h2>
+      <section id="authPanel" class="auth-panel">
+        <div class="auth-intro">
+          <span class="eyebrow">Ruang Belajar Pribadi</span>
+          <h2>Mulai perjalananmu</h2>
+          <p>Buat akun gratis untuk menyimpan progres dan nilai kuis.</p>
         </div>
-        <div class="lesson-grid">
-          <article class="lesson-card" data-lesson="1">
-            <div class="lesson-icon purple">&lt;/&gt;</div>
-            <div><span class="lesson-number">Pelajaran 01</span><h3>Struktur Dasar HTML</h3><p>Mengenal kerangka <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, dan <code>&lt;body&gt;</code>.</p></div>
-            <button class="lesson-button" type="button" data-topic="structure">Pelajari <span>→</span></button>
-          </article>
-          <article class="lesson-card" data-lesson="2">
-            <div class="lesson-icon orange">H1</div>
-            <div><span class="lesson-number">Pelajaran 02</span><h3>Judul &amp; Teks</h3><p>Membuat hierarki judul dan paragraf yang mudah dibaca.</p></div>
-            <button class="lesson-button" type="button" data-topic="text">Pelajari <span>→</span></button>
-          </article>
-          <article class="lesson-card" data-lesson="3">
-            <div class="lesson-icon blue">◫</div>
-            <div><span class="lesson-number">Pelajaran 03</span><h3>Link &amp; Gambar</h3><p>Menambahkan tautan dan menampilkan gambar di halaman.</p></div>
-            <button class="lesson-button" type="button" data-topic="media">Pelajari <span>→</span></button>
-          </article>
-          <article class="lesson-card" data-lesson="4">
-            <div class="lesson-icon green">☷</div>
-            <div><span class="lesson-number">Pelajaran 04</span><h3>Daftar &amp; Tabel</h3><p>Mengatur data dalam daftar bernomor dan tabel sederhana.</p></div>
-            <button class="lesson-button" type="button" data-topic="lists">Pelajari <span>→</span></button>
-          </article>
+        <div class="auth-box">
+          <div class="auth-tabs" role="group" aria-label="Pilih cara masuk">
+            <button type="button" class="auth-tab active" data-mode="login" aria-pressed="true">Masuk</button>
+            <button type="button" class="auth-tab" data-mode="register" aria-pressed="false">Daftar</button>
+          </div>
+          <form id="authForm">
+            <label id="usernameField" hidden>
+              Nama pengguna
+              <input name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}" />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" maxlength="254" required />
+            </label>
+            <label>
+              Kata sandi
+              <input name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required />
+            </label>
+            <button id="authSubmit" class="button full-width" type="submit">Masuk</button>
+          </form>
+          <p id="authStatus" class="form-status" role="status" aria-live="polite"></p>
         </div>
       </section>
 
-      <section id="kuis" class="quiz-section section">
-        <div class="section-heading"><span class="eyebrow">Uji Pemahaman</span><h2>Kuis Singkat</h2></div>
-        <form id="quiz" class="quiz-card">
-          <fieldset>
-            <legend>1. Tag manakah yang digunakan sebagai judul paling utama?</legend>
-            <label><input type="radio" name="q1" value="h1" /> <code>&lt;h1&gt;</code></label>
-            <label><input type="radio" name="q1" value="p" /> <code>&lt;p&gt;</code></label>
-            <label><input type="radio" name="q1" value="title" /> <code>&lt;title&gt;</code></label>
-          </fieldset>
-          <fieldset>
-            <legend>2. Atribut mana yang berisi alamat tujuan pada tautan?</legend>
-            <label><input type="radio" name="q2" value="src" /> <code>src</code></label>
-            <label><input type="radio" name="q2" value="href" /> <code>href</code></label>
-            <label><input type="radio" name="q2" value="alt" /> <code>alt</code></label>
-          </fieldset>
-          <button class="button" type="submit">Lihat Hasil</button>
-          <p id="quizResult" class="quiz-result" role="status"></p>
-        </form>
-      </section>
+      <div id="learningApp" hidden>
+        <p id="demoNotice" class="demo-notice" hidden>Mode GitHub Pages: progres dan nilai disimpan di browser ini saja. Jalankan <code>python3 server.py</code> untuk akun dan database.</p>
+        <section class="progress-section" aria-label="Progres belajar">
+          <div class="progress-heading">
+            <div><span>Progres belajar</span><strong id="progressText">0 dari 6 selesai</strong></div>
+            <span id="latestQuiz" class="latest-quiz">Kuis belum dikerjakan</span>
+          </div>
+          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Progres belajar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+        </section>
+
+        <section id="materi" class="section">
+          <div class="section-heading">
+            <span class="eyebrow">Kurikulum HTML</span>
+            <h2>Belajar selangkah demi selangkah</h2>
+            <p>Enam materi inti untuk membangun fondasi web yang benar.</p>
+          </div>
+          <div id="lessonGrid" class="lesson-grid"></div>
+        </section>
+
+        <section id="kuis" class="quiz-section section">
+          <div class="section-heading">
+            <span class="eyebrow">Uji Pemahaman</span>
+            <h2>Kuis Akhir</h2>
+            <p>Jawab lima pertanyaan untuk mengukur pemahamanmu.</p>
+          </div>
+          <form id="quizForm" class="quiz-card">
+            <div id="quizQuestions"></div>
+            <button class="button" type="submit">Kirim Jawaban</button>
+            <p id="quizResult" class="quiz-result" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
     </main>
 
     <dialog id="lessonDialog">
       <button class="dialog-close" type="button" aria-label="Tutup">×</button>
-      <span class="eyebrow">Penjelasan Singkat</span>
+      <span class="eyebrow">Materi Pembelajaran</span>
+      <span id="dialogDuration" class="lesson-duration"></span>
       <h2 id="dialogTitle"></h2>
       <p id="dialogText"></p>
       <pre><code id="dialogCode"></code></pre>
